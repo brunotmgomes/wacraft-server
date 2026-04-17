@@ -34,6 +34,7 @@ import (
 	workspace_router "github.com/Astervia/wacraft-server/src/workspace/router"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
+	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/pterm/pterm"
 )
 
@@ -43,6 +44,8 @@ func serve() {
 		AllowOrigins:  "*",
 		ExposeHeaders: "Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Scope, X-RateLimit-Scope-ID, X-RateLimit-Fallback",
 	}))
+
+	app.Use(logger.New())
 
 	app.Use(auth_middleware.NewDenylistMiddleware())
 	app.Use(auth_middleware.NewAllowlistMiddleware())
